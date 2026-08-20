@@ -3,17 +3,18 @@ const http = require('http');
 const app = require('./app');
 const { connectDB } = require('./config/db');
 
-const PORT = process.env.PORT || 5000;
+const PORT = parseInt(process.env.PORT, 10) || 5000;
+const HOST = '0.0.0.0';
 
 const startServer = async () => {
   try {
     await connectDB();
     
     const server = http.createServer(app);
-    server.listen(PORT, () => {
+    server.listen(PORT, HOST, () => {
       console.log(`=======================================================`);
       console.log(`🔥 Nisar Charsi Tikka Restaurant Backend Server Online`);
-      console.log(`📡 URL: http://localhost:${PORT}`);
+      console.log(`📡 Host: ${HOST}:${PORT}`);
       console.log(`⚙️  DATABASE_MODE: ${process.env.DATABASE_MODE || 'demo'}`);
       console.log(`🔐 Demo Admin: ${process.env.ADMIN_EMAIL || 'admin@nisarcharsi.demo'}`);
       console.log(`=======================================================`);
