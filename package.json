@@ -1,0 +1,16 @@
+{
+  "name": "nisar-charsi-tikka-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nisar Charsi Tikka - Premium Pakistani Restaurant & BBQ Website Platform (Concept Demo)",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "start": "npm --prefix server start",
+    "build": "npm --prefix client run build",
+    "test": "npm --prefix server test",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.4"
+  }
+}
